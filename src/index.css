@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 142 30% 96%;
+    --secondary-foreground: 142 76% 12%;
+
+    --muted: 142 30% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 142 50% 88%;
+    --accent-foreground: 142 76% 12%;
+
+    /* Custom design tokens for CleanCity */
+    --eco-primary: 142 76% 36%;
+    --eco-secondary: 120 60% 50%;
+    --eco-light: 142 30% 96%;
+    --eco-dark: 142 76% 12%;
+    
+    /* Gradients */
+    --gradient-eco: linear-gradient(135deg, hsl(var(--eco-primary)), hsl(var(--eco-secondary)));
+    --gradient-hero: linear-gradient(135deg, hsl(142 76% 36% / 0.9), hsl(120 60% 50% / 0.8));
+    
+    /* Shadows */
+    --shadow-eco: 0 10px 30px -10px hsl(var(--eco-primary) / 0.3);
+    --shadow-card: 0 4px 16px hsl(var(--eco-primary) / 0.1);
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 142 76% 4%;
+    --foreground: 142 30% 96%;
+
+    --card: 142 50% 6%;
+    --card-foreground: 142 30% 96%;
+
+    --popover: 142 50% 6%;
+    --popover-foreground: 142 30% 96%;
+
+    --primary: 142 76% 50%;
+    --primary-foreground: 142 76% 4%;
+
+    --secondary: 142 20% 15%;
+    --secondary-foreground: 142 30% 96%;
+
+    --muted: 142 20% 15%;
+    --muted-foreground: 142 20% 65%;
+
+    --accent: 142 20% 15%;
+    --accent-foreground: 142 30% 96%;
+
+    --eco-primary: 142 76% 50%;
+    --eco-secondary: 120 60% 60%;
+    --eco-light: 142 20% 15%;
+    --eco-dark: 142 30% 96%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .hover-scale {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .hover-scale:hover {
+    transform: scale(1.03);
+  }
+
+  .story-link {
+    position: relative;
+    display: inline-flex;
+  }
+  .story-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 1.5px;
+    background: hsl(var(--primary));
+    transition: width 0.3s ease-out;
+  }
+  .story-link:hover::after {
+    width: 100%;
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(12px);
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--eco-light)) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-150 { animation-delay: 150ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
